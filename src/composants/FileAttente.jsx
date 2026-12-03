@@ -68,7 +68,7 @@ export default function FileAttente({ livreId }) {
             Vous êtes <strong>{ordinal(entree.position)}</strong> sur {entree.total} dans la file.
           </p>
           <p className="discret">
-            Dès qu'un exemplaire revient, un ticket est créé pour vous ; retirez-le avant la date indiquee sur votre ticket.
+            Dès qu'un exemplaire revient, un ticket est créé pour vous ; retirez-le avant la date indiquée sur votre ticket.
           </p>
           <button type="button" onClick={quitter} disabled={envoi}>Quitter la file</button>
         </>
