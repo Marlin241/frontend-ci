@@ -65,7 +65,7 @@ export default function FileAttente({ livreId }) {
       {entree ? (
         <>
           <p className="position">
-            Vous êtes <strong>{ordinal(entree.position)}</strong> dans la file.
+            Vous êtes <strong>{ordinal(entree.position)}</strong> sur {entree.total} dans la file.
           </p>
           <p className="discret">
             Dès qu'un exemplaire revient, un ticket est créé pour vous ; retirez-le avant la date indiquée sur votre ticket.
