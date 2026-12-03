@@ -51,7 +51,7 @@ export default function FileAttente({ livreId }) {
   const quitter = () => {
     if (!window.confirm('Quitter la file ? Vous perdrez votre place.')) return
     agir(async () => {
-      await api(url, { method: 'DELETE' })
+      await api(`${url}/moi`, { method: 'DELETE' })
       setEntree(null)
     })
   }
@@ -65,7 +65,7 @@ export default function FileAttente({ livreId }) {
       {entree ? (
         <>
           <p className="position">
-            Vous êtes <strong>{ordinal(entree.position)}</strong> sur {entree.total} dans la file.
+            Vous êtes <strong>{ordinal(entree.position)}</strong> dans la file.
           </p>
           <p className="discret">
             Dès qu'un exemplaire revient, un ticket est créé pour vous ; vous aurez 48 h pour le retirer.
