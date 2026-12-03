@@ -24,3 +24,10 @@ footer { padding: 0.5rem 1rem; text-align: center; font-size: 0.85rem; }
 .etat-erreur { color: var(--erreur); }
 input, select, button { font: inherit; padding: 0.55rem 0.75rem; border-radius: 0.4rem; border: 1px solid #b9c2bd; }
 button { background: var(--accent); border-color: var(--accent); color: #fff; cursor: pointer; }
+
+/* US09 — file d'attente (fiche livre) */
+.file-attente { background: var(--carte); border: 1px solid #d8ddd9; border-left: 4px solid var(--accent); border-radius: 0.5rem; padding: 1rem 1.25rem; margin-top: 1.5rem; max-width: 28rem; }
+.file-attente h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.file-attente .position { font-size: 1.1rem; }
+.file-attente .position strong { display: inline-block; min-width: 2.4em; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; }
+.file-attente.inscrit button { background: transparent; color: var(--erreur); border-color: var(--erreur); }
