@@ -1,0 +1,65 @@
+name: CI frontend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: marlin241/biblioticket-frontend
+
+jobs:
+  tests:
+    name: Tests Vitest et build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installation des dépendances
+        run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  image:
+    name: Image Docker et déploiement
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag court du commit
+        id: tag
+        run: echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          username: marlin241
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build et push (un tag de commit n'est jamais écrasé)
+        env:
+          TAG: ${{ steps.tag.outputs.sha }}
+        run: |
+          if docker manifest inspect "$IMAGE:$TAG" > /dev/null 2>&1; then
+            echo "L'image $IMAGE:$TAG existe déjà, elle est conservée."
+          else
+            docker build -t "$IMAGE:$TAG" -t "$IMAGE:latest" .
+            docker push "$IMAGE:$TAG"
+            docker push "$IMAGE:latest"
+          fi
+      - name: Déclencher le déploiement
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          TAG: ${{ steps.tag.outputs.sha }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY_OWNER}/deployment-cd/dispatches" \
+            -f event_type=nouvelle-image \
+            -f "client_payload[composant]=frontend" \
+            -f "client_payload[tag]=$TAG"
+          echo "Image \`$IMAGE:$TAG\` publiée, déploiement demandé." >> "$GITHUB_STEP_SUMMARY"
