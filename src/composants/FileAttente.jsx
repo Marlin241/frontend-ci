@@ -68,7 +68,7 @@ export default function FileAttente({ livreId }) {
             Vous êtes <strong>{ordinal(entree.position)}</strong> dans la file.
           </p>
           <p className="discret">
-            Dès qu'un exemplaire revient, un ticket est créé pour vous ; vous aurez 48 h pour le retirer.
+            Dès qu'un exemplaire revient, un ticket est créé pour vous ; retirez-le avant la date indiquée sur votre ticket.
           </p>
           <button type="button" onClick={quitter} disabled={envoi}>Quitter la file</button>
         </>
@@ -78,6 +78,7 @@ export default function FileAttente({ livreId }) {
           <button type="button" onClick={rejoindre} disabled={envoi}>
             {envoi ? 'Inscription…' : "Rejoindre la file d'attente"}
           </button>
+          <p>Si c'est votre tour, regardez la page Mes tickets.</p> 
         </>
       )}
 
