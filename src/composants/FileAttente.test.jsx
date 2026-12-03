@@ -5,7 +5,7 @@ import FileAttente from './FileAttente.jsx'
 const reponse = (status, corps) =>
   new Response(corps === undefined ? null : JSON.stringify(corps), { status })
 
-const entree = { livre_id: 7, position: 2, date_inscription: '2026-12-03T10:00:00Z' }
+const entree = { livre_id: 7, position: 2, total: 5, date_inscription: '2026-12-03T10:00:00Z' }
 
 // Chaque appel à fetch renvoie la réponse suivante de la liste.
 function backend(...reponses) {
@@ -29,7 +29,7 @@ describe("file d'attente (US09)", () => {
 
     fireEvent.click(await screen.findByRole('button', { name: "Rejoindre la file d'attente" }))
 
-    expect(await screen.findByText(/dans la file/)).toBeInTheDocument()
+    expect(await screen.findByText(/sur 5 dans la file/)).toBeInTheDocument()
     expect(screen.getByText('2e')).toBeInTheDocument()
     expect(fetch).toHaveBeenLastCalledWith('/api/livres/7/file-attente', expect.objectContaining({ method: 'POST' }))
   })
