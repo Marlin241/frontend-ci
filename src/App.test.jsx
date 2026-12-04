@@ -18,6 +18,7 @@ describe('mise en page', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reponse(200, { version: 'abc1234' })))
     afficher()
     expect(screen.getByRole('link', { name: 'Mes tickets' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Guichet' })).toHaveAttribute('href', '/guichet')
     expect(await screen.findByText(/version abc1234/)).toBeInTheDocument()
   })
 
