@@ -31,3 +31,36 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .file-attente .position { font-size: 1.1rem; }
 .file-attente .position strong { display: inline-block; min-width: 2.4em; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; }
 .file-attente.inscrit button { background: transparent; color: var(--erreur); border-color: var(--erreur); }
+
+/* US11 — connexion et inscription */
+.auth { display: flex; justify-content: center; padding: 1.5rem 0; }
+.auth-carte { width: 100%; max-width: 24rem; background: var(--carte); border-radius: 0.6rem; padding: 2rem 1.5rem; box-shadow: 0 4px 14px rgba(29, 42, 36, 0.15); }
+.auth-carte h1 { margin: 0 0 1.25rem; font-size: 2rem; }
+.champ { position: relative; margin-bottom: 1rem; }
+.champ input { width: 100%; padding: 0.85rem 0.9rem; border-color: var(--discret); }
+.champ .afficher { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 0; color: var(--accent); font-weight: 600; }
+.bouton-plein { width: 100%; border-radius: 999px; padding: 0.8rem 1rem; font-weight: 600; }
+.bouton-plein:disabled { opacity: 0.6; cursor: wait; }
+
+.lien { background: none; border: none; padding: 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.lien:hover { text-decoration: underline; }
+.auth-bas { text-align: center; margin: 1.25rem 0 0; }
+.erreur-form { color: var(--erreur); margin: 0 0 1rem; font-size: 0.9rem; }
+
+.superposition { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow: auto; background: rgba(29, 42, 36, 0.55); }
+.inscription { position: relative; display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; width: min(44rem, 100%); background: var(--carte); border-radius: 0.5rem; padding: 2rem; box-shadow: 10px 10px 0 var(--accent); color: var(--encre); }
+.inscription-gauche { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; color: var(--accent); }
+.inscription .avatar { width: 8rem; }
+.inscription .livres { width: 100%; max-width: 12rem; }
+.inscription h2 { margin: 0 0 0.75rem; font-weight: 300; font-size: 1.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.inscription label { display: block; margin-bottom: 0.9rem; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--discret); }
+.inscription input { display: block; width: 100%; margin-top: 0.15rem; padding: 0.4rem 0; border: none; border-bottom: 1px solid var(--discret); border-radius: 0; background: transparent; font-size: 1rem; text-transform: none; color: var(--encre); }
+.inscription input:focus { outline: none; border-bottom-color: var(--accent); }
+.rangee-noms { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.inscription-bas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.inscription-bas .bouton-plein { width: auto; margin-left: auto; padding-inline: 1.75rem; }
+.fermer { position: absolute; top: 0.5rem; right: 0.75rem; padding: 0 0.4rem; border: none; background: none; color: var(--encre); font-size: 1.6rem; line-height: 1; }
+@media (max-width: 40rem) {
+  .inscription { grid-template-columns: 1fr; box-shadow: 6px 6px 0 var(--accent); }
+  .inscription-gauche { display: none; }
+}
