@@ -48,10 +48,11 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .erreur-form { color: var(--erreur); margin: 0 0 1rem; font-size: 0.9rem; }
 
 .superposition { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow: auto; background: rgba(29, 42, 36, 0.55); }
-.inscription { position: relative; display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; width: min(44rem, 100%); background: var(--carte); border-radius: 0.5rem; padding: 2rem; box-shadow: 10px 10px 0 var(--accent); color: var(--encre); }
+.inscription { position: relative; display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; width: min(44rem, 100%); margin-inline: auto; background: var(--carte); border-radius: 0.5rem; padding: 2rem; box-shadow: 10px 10px 0 var(--accent); color: var(--encre); }
 .inscription-gauche { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; color: var(--accent); }
 .inscription .avatar { width: 8rem; }
 .inscription .livres { width: 100%; max-width: 12rem; }
+.inscription a { color: var(--accent); font-weight: 600; }
 .inscription h2 { margin: 0 0 0.75rem; font-weight: 300; font-size: 1.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .inscription label { display: block; margin-bottom: 0.9rem; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--discret); }
 .inscription input { display: block; width: 100%; margin-top: 0.15rem; padding: 0.4rem 0; border: none; border-bottom: 1px solid var(--discret); border-radius: 0; background: transparent; font-size: 1rem; text-transform: none; color: var(--encre); }
