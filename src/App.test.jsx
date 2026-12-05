@@ -114,6 +114,7 @@ describe('menu de la personne connectée', () => {
     profil.enregistrer({ prenom: 'Awa', role: 'ADMIN' })
     afficher()
     expect(screen.getByRole('link', { name: 'Administration' })).toHaveAttribute('href', '/administration')
+    expect(screen.getByRole('link', { name: 'Tableau de bord' })).toHaveAttribute('href', '/tableau-de-bord')
   })
 
   it('ne montre pas Administration à un bibliothécaire', () => {
@@ -121,5 +122,6 @@ describe('menu de la personne connectée', () => {
     profil.enregistrer({ prenom: 'Moussa', role: 'BIBLIOTHECAIRE' })
     afficher()
     expect(screen.queryByRole('link', { name: 'Administration' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Tableau de bord' })).not.toBeInTheDocument()
   })
 })
