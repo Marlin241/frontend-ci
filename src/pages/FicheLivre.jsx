@@ -48,12 +48,16 @@ export default function FicheLivre() {
     setMessage('')
 
     try {
-      await api('/api/tickets', {
-        method: 'POST',
-        corps: { livre_id: livre.id },
-      })
+     await api('/api/tickets', {
+  method: 'POST',
+  corps: { livre_id: livre.id },
+})
 
-      setMessage('Votre demande de réservation a été envoyée !')
+// Recharger les informations du livre après réservation
+const livreActualise = await api(`/api/livres/${livre.id}`)
+setLivre(livreActualise)
+
+setMessage('Votre demande de réservation a été envoyée !')
     } catch (err) {
       setMessage(err.message)
     } finally {

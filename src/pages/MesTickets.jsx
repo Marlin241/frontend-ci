@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import { api } from '../api.js'
+
+const statuts = {
+  EN_ATTENTE: 'En attente',
+  RETIRE: 'Retiré',
+  RENDU: 'Rendu',
+  ANNULE: 'Annulé',
+  EXPIRE: 'Expiré',
+}
 
 export default function MesTickets() {
   const [tickets, setTickets] = useState([])
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
+  const [annulation, setAnnulation] = useState('')
+  const [horloge, setHorloge] = useState(Date.now())
 
   useEffect(() => {
     let actif = true
@@ -12,7 +23,6 @@ export default function MesTickets() {
     async function chargerTickets() {
       try {
         const resultat = await api('/api/tickets/moi')
-
         if (actif) setTickets(resultat)
       } catch (err) {
         if (actif) setErreur(err.message)
@@ -28,13 +38,64 @@ export default function MesTickets() {
     }
   }, [])
 
+  useEffect(() => {
+    const intervalle = setInterval(() => {
+      setHorloge(Date.now())
+    }, 60000)
+
+    return () => clearInterval(intervalle)
+  }, [])
+
   function formaterDate(date) {
     if (!date) return 'Non renseignée'
     return new Date(date).toLocaleString('fr-FR')
   }
 
-  function classeStatut(statut) {
-    return statut.toLowerCase().replaceAll('_', '-')
+  function tempsRestant(date) {
+    if (!date) return 'Non renseigné'
+
+    const difference = new Date(date).getTime() - horloge
+
+    if (difference <= 0) return 'Expiré'
+
+    const jours = Math.floor(difference / 86400000)
+    const heures = Math.floor((difference % 86400000) / 3600000)
+    const minutes = Math.floor((difference % 3600000) / 60000)
+
+    if (jours > 0) return `${jours} jour(s) et ${heures} h`
+    if (heures > 0) return `${heures} h et ${minutes} min`
+
+    return `${minutes} minute(s)`
+  }
+
+  async function annulerTicket(ticket) {
+    const confirmation = window.confirm(
+      `Voulez-vous vraiment annuler le ticket ${ticket.code} ?`
+    )
+
+    if (!confirmation) return
+
+    setAnnulation(ticket.code)
+    setErreur('')
+
+    try {
+      await api(
+        `/api/tickets/${encodeURIComponent(ticket.code)}/annuler`,
+        { method: 'PATCH' }
+      )
+
+      setTickets((anciens) =>
+        anciens.map((element) =>
+          element.code === ticket.code
+            ? { ...element, statut: 'ANNULE' }
+            : element
+        )
+      )
+    } catch (err) {
+      setErreur(err.message)
+    } finally {
+      setAnnulation('')
+    }
   }
 
   return (
@@ -47,7 +108,9 @@ export default function MesTickets() {
       {chargement && <p>Chargement de vos tickets...</p>}
 
       {erreur && (
-        <p className="etat-erreur" role="alert">{erreur}</p>
+        <p className="etat-erreur" role="alert">
+          {erreur}
+        </p>
       )}
 
       {!chargement && !erreur && (
@@ -68,14 +131,23 @@ export default function MesTickets() {
                       <p>Auteur : {ticket.livre.auteur}</p>
                     </div>
 
-                    <span className={`badge-statut ${classeStatut(ticket.statut)}`}>
-                      {ticket.statut}
+                    <span
+                      className={`badge-statut ${ticket.statut
+                        .toLowerCase()
+                        .replaceAll('_', '-')}`}
+                    >
+                      {statuts[ticket.statut] ?? ticket.statut}
                     </span>
                   </div>
 
                   <div className="ticket-code">
                     <span>CODE DU TICKET</span>
                     <strong>{ticket.code}</strong>
+                  </div>
+
+                  <div className="ticket-qr">
+                    <p>QR code du ticket</p>
+                    <QRCodeSVG value={ticket.code} size={130} />
                   </div>
 
                   <p>
@@ -94,6 +166,13 @@ export default function MesTickets() {
                       <span>{formaterDate(ticket.date_expiration)}</span>
                     </p>
 
+                    {ticket.statut === 'EN_ATTENTE' && (
+                      <p className="temps-restant">
+                        <strong>Temps restant</strong>
+                        <span>{tempsRestant(ticket.date_expiration)}</span>
+                      </p>
+                    )}
+
                     <p>
                       <strong>Date de retrait</strong>
                       <span>{formaterDate(ticket.date_retrait)}</span>
@@ -104,6 +183,19 @@ export default function MesTickets() {
                       <span>{formaterDate(ticket.date_retour_prevue)}</span>
                     </p>
                   </div>
+
+                  {ticket.statut === 'EN_ATTENTE' && (
+                    <button
+                      type="button"
+                      className="bouton-annuler"
+                      onClick={() => annulerTicket(ticket)}
+                      disabled={annulation === ticket.code}
+                    >
+                      {annulation === ticket.code
+                        ? 'Annulation...'
+                        : 'Annuler la réservation'}
+                    </button>
+                  )}
                 </article>
               ))}
             </div>

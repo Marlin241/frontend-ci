@@ -282,3 +282,80 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .guichet-tableau button { white-space: nowrap; }
 .guichet-tableau button:disabled { opacity: 0.6; cursor: wait; }
 
+/* Nouvelles fonctionnalités — Mes tickets */
+
+/* Couleurs des statuts */
+.badge-statut.retire {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-statut.rendu {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-statut.annule {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.badge-statut.expire {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* QR code */
+.ticket-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+  background: #f9faf9;
+  border-radius: 12px;
+}
+
+.ticket-qr p {
+  color: var(--encre);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ticket-qr svg {
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+}
+
+/* Temps restant */
+.temps-restant {
+  background: #fff8e6;
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 3px solid #e5a000;
+}
+
+/* Bouton Annuler */
+.bouton-annuler {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.bouton-annuler:hover {
+  background: #fecaca;
+}
+
+.bouton-annuler:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
