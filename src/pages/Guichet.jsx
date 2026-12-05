@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
+import RetraitParCode from '../composants/RetraitParCode.jsx'
 
 const libellesStatut = {
   EN_ATTENTE: 'En attente',
@@ -24,6 +25,13 @@ export default function Guichet() {
   const [actionEnCours, setActionEnCours] = useState(null)
   const [erreur, setErreur] = useState('')
   const [confirmation, setConfirmation] = useState('')
+  const [ticketModifie, setTicketModifie] = useState(null)
+
+  function remplacerDansTableau(resultat) {
+    setTickets((precedents) =>
+      precedents.map((element) => (element.code === resultat.code ? resultat : element)),
+    )
+  }
 
   useEffect(() => {
     let actif = true
@@ -64,9 +72,8 @@ export default function Guichet() {
       const resultat = await api(`/api/tickets/${encodeURIComponent(ticket.code)}/${action}`, {
         method: 'PATCH',
       })
-      setTickets((precedents) =>
-        precedents.map((element) => (element.code === resultat.code ? resultat : element)),
-      )
+      remplacerDansTableau(resultat)
+      setTicketModifie(resultat)
       setConfirmation(
         action === 'valider'
           ? `Le retrait du ticket ${ticket.code} a été validé.`
@@ -96,6 +103,8 @@ export default function Guichet() {
           />
         </label>
       </div>
+
+      <RetraitParCode ticketModifie={ticketModifie} onModification={remplacerDansTableau} />
 
       {chargement && <p role="status">Chargement des tickets…</p>}
       {erreur && <p className="etat-erreur" role="alert">{erreur}</p>}

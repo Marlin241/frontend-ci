@@ -26,6 +26,7 @@ function IconeUtilisateur() {
 export default function App() {
   const navigate = useNavigate()
   const [utilisateur, setUtilisateur] = useState(() => (jeton.lire() ? profil.lire() : null))
+  const role = utilisateur?.role
 
   function seDeconnecter() {
     jeton.effacer()
@@ -40,11 +41,16 @@ export default function App() {
         <Link to="/" className="marque">BiblioTicket</Link>
         <nav aria-label="Menu principal">
           <NavLink to="/" end>Catalogue</NavLink>
-          <NavLink to="/mes-tickets">Mes tickets</NavLink>
-          <NavLink to="/guichet">Guichet</NavLink>
-          <NavLink to="/notifications">
-            Notifications <PastilleNotifications utilisateur={utilisateur} />
-          </NavLink>
+          {role === 'ETUDIANT' && (
+            <>
+              <NavLink to="/mes-tickets">Mes tickets</NavLink>
+              <NavLink to="/notifications">
+                Notifications <PastilleNotifications utilisateur={utilisateur} />
+              </NavLink>
+            </>
+          )}
+          {role === 'BIBLIOTHECAIRE' && <NavLink to="/guichet">Guichet</NavLink>}
+          {role === 'ADMIN' && <NavLink to="/administration">Administration</NavLink>}
           {utilisateur ? (
             <div className="session">
               <span className="utilisateur">
