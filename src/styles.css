@@ -392,6 +392,21 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 button.secondaire { background: transparent; color: var(--accent); }
 
 
+
+
+/* US13 — notifications */
+.pastille { display: inline-block; min-width: 1.25rem; padding: 0 0.35rem; margin-left: 0.2rem; border-radius: 999px; background: #e0a526; color: #1d2433; font-size: 0.75rem; font-weight: 700; line-height: 1.25rem; text-align: center; vertical-align: middle; }
+.notifications-entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.notifications-liste { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; }
+.notification { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; background: var(--carte); border: 1px solid #d8ddd9; border-radius: 0.5rem; padding: 0.85rem 1rem; }
+.notification p { margin: 0; }
+.notification.non-lue { border-left: 4px solid var(--accent); font-weight: 600; }
+.notification-texte { flex: 1 1 18rem; display: grid; gap: 0.25rem; }
+.notification-date { font-size: 0.85rem; font-weight: 400; }
+.notification-date a { color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+button.secondaire { background: transparent; color: var(--accent); }
+
 /* US07 — gestion du catalogue */
 .carte-gestion { margin-bottom: 1.5rem; padding: 1rem 1.25rem; background: var(--carte); border: 1px solid #d8ddd9; border-left: 4px solid var(--accent); border-radius: 0.5rem; }
 .carte-gestion h2 { margin: 0; font-size: 1.1rem; }
@@ -406,7 +421,6 @@ button.secondaire { background: transparent; color: var(--accent); }
 .exemplaires-liste li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #e5e9e6; }
 .exemplaires-liste li span:first-child { flex: 1; font-weight: 600; }
 .gestion-catalogue button:disabled { opacity: 0.6; cursor: wait; }
-button.secondaire { background: transparent; color: var(--accent); }
 button.danger { background: transparent; color: var(--erreur); border-color: var(--erreur); }
 @media (max-width: 40rem) {
   .formulaire-livre { grid-template-columns: 1fr; }
