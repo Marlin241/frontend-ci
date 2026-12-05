@@ -1,4 +1,6 @@
-import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
+import { jeton, profil } from './api.js'
 import EtatService from './composants/EtatService.jsx'
 import Administration from './pages/Administration.jsx'
 import Catalogue from './pages/Catalogue.jsx'
@@ -11,7 +13,26 @@ import MesTickets from './pages/MesTickets.jsx'
 import Notifications from './pages/Notifications.jsx'
 import TableauDeBord from './pages/TableauDeBord.jsx'
 
+function IconeUtilisateur() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+    </svg>
+  )
+}
+
 export default function App() {
+  const navigate = useNavigate()
+  const [utilisateur, setUtilisateur] = useState(() => (jeton.lire() ? profil.lire() : null))
+
+  function seDeconnecter() {
+    jeton.effacer()
+    profil.effacer()
+    setUtilisateur(null)
+    navigate('/connexion')
+  }
+
   return (
     <>
       <header>
@@ -21,8 +42,21 @@ export default function App() {
           <NavLink to="/mes-tickets">Mes tickets</NavLink>
           <NavLink to="/guichet">Guichet</NavLink>
           <NavLink to="/notifications">Notifications</NavLink>
-          <NavLink to="/inscription">Inscription</NavLink>
-          <NavLink to="/connexion">Connexion</NavLink>
+          {utilisateur ? (
+            <div className="session">
+              <span className="utilisateur">
+                <IconeUtilisateur /> {utilisateur.prenom}
+              </span>
+              <button type="button" className="deconnexion" onClick={seDeconnecter}>
+                Se déconnecter
+              </button>
+            </div>
+          ) : (
+            <>
+              <NavLink to="/inscription">Inscription</NavLink>
+              <NavLink to="/connexion">Connexion</NavLink>
+            </>
+          )}
         </nav>
       </header>
       <main>
@@ -31,7 +65,7 @@ export default function App() {
           <Route path="/livres/:id" element={<FicheLivre />} />
           <Route path="/mes-tickets" element={<MesTickets />} />
           <Route path="/notifications" element={<Notifications />} />
-          <Route path="/connexion" element={<Connexion />} />
+          <Route path="/connexion" element={<Connexion onConnexion={setUtilisateur} />} />
           <Route path="/inscription" element={<Inscription />} />
           <Route path="/guichet" element={<Guichet />} />
           <Route path="/gestion-catalogue" element={<GestionCatalogue />} />

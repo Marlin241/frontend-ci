@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { jeton } from '../api.js'
+import { jeton, profil } from '../api.js'
 import Connexion from './Connexion.jsx'
 
 const reponse = (status, corps) => new Response(JSON.stringify(corps), { status })
@@ -24,7 +24,10 @@ function remplir(email, motDePasse) {
 }
 
 describe('formulaire de connexion', () => {
-  beforeEach(() => jeton.effacer())
+  beforeEach(() => {
+    jeton.effacer()
+    profil.effacer()
+  })
 
   it('enregistre le jeton et revient au catalogue', async () => {
     const appel = vi.fn().mockResolvedValue(reponse(200, { access_token: 'jeton-essai' }))
@@ -36,6 +39,16 @@ describe('formulaire de connexion', () => {
     expect(appel).toHaveBeenCalledWith('/api/auth/login', expect.objectContaining({ method: 'POST' }))
     expect(JSON.parse(appel.mock.calls[0][1].body)).toEqual({ email: 'etudiant@exemple.sn', mot_de_passe: 'valeur-essai' })
     expect(jeton.lire()).toBe('jeton-essai')
+  })
+
+  it('mémorise la personne connectée pour le menu', async () => {
+    const utilisateur = { prenom: 'Awa', role: 'etudiant' }
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reponse(200, { access_token: 'jeton-essai', utilisateur })))
+    afficher()
+    remplir('etudiant@exemple.sn', 'valeur-essai')
+
+    expect(await screen.findByText('Page catalogue')).toBeInTheDocument()
+    expect(profil.lire()).toEqual(utilisateur)
   })
 
   it('affiche le message du serveur si la connexion est refusée', async () => {

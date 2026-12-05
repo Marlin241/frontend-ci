@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { jeton, profil } from './api.js'
 import App from './App.jsx'
 
 const reponse = (status, corps) => new Response(JSON.stringify(corps), { status })
@@ -45,5 +46,38 @@ describe('mise en page', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reponse(200, {})))
     afficher('/nexiste-pas')
     expect(screen.getByText(/Page introuvable/)).toBeInTheDocument()
+  })
+})
+
+
+
+describe('menu de la personne connectée', () => {
+  beforeEach(() => {
+    jeton.effacer()
+    profil.effacer()
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(reponse(200, []))))
+  })
+
+  it('propose Inscription et Connexion si personne n’est connecté', () => {
+    afficher()
+    expect(screen.getByRole('link', { name: 'Connexion' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Inscription' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Se déconnecter' })).not.toBeInTheDocument()
+  })
+
+  it('affiche le prénom et permet de se déconnecter', () => {
+    jeton.enregistrer('jeton-essai')
+    profil.enregistrer({ prenom: 'Awa', role: 'etudiant' })
+    afficher()
+
+    expect(screen.getByText('Awa')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Connexion' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Inscription' })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Se déconnecter' }))
+
+    expect(jeton.lire()).toBeNull()
+    expect(profil.lire()).toBeNull()
+    expect(screen.getByRole('link', { name: 'Connexion' })).toBeInTheDocument()
   })
 })
