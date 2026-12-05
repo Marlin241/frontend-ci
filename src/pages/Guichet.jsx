@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
+import RetraitParCode from '../composants/RetraitParCode.jsx'
 
 const libellesStatut = {
   EN_ATTENTE: 'En attente',
@@ -96,6 +97,8 @@ export default function Guichet() {
           />
         </label>
       </div>
+
+      <RetraitParCode />
 
       {chargement && <p role="status">Chargement des tickets…</p>}
       {erreur && <p className="etat-erreur" role="alert">{erreur}</p>}
