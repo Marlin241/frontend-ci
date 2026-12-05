@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import { jeton, profil } from './api.js'
 import EtatService from './composants/EtatService.jsx'
+import PastilleNotifications from './composants/PastilleNotifications.jsx'
 import Administration from './pages/Administration.jsx'
 import Catalogue from './pages/Catalogue.jsx'
 import Connexion from './pages/Connexion.jsx'
@@ -43,7 +44,9 @@ export default function App() {
           {role === 'ETUDIANT' && (
             <>
               <NavLink to="/mes-tickets">Mes tickets</NavLink>
-              <NavLink to="/notifications">Notifications</NavLink>
+              <NavLink to="/notifications">
+                Notifications <PastilleNotifications utilisateur={utilisateur} />
+              </NavLink>
             </>
           )}
           {role === 'BIBLIOTHECAIRE' && <NavLink to="/guichet">Guichet</NavLink>}
