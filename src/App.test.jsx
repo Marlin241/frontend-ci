@@ -106,4 +106,18 @@ describe('menu de la personne connectée', () => {
     expect(screen.queryByRole('link', { name: 'Mes tickets' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Notifications' })).not.toBeInTheDocument()
   })
+
+  it('montre à l’administrateur le lien Administration, et à lui seul', () => {
+    jeton.enregistrer('jeton-essai')
+    profil.enregistrer({ prenom: 'Awa', role: 'ADMIN' })
+    afficher()
+    expect(screen.getByRole('link', { name: 'Administration' })).toHaveAttribute('href', '/administration')
+  })
+
+  it('ne montre pas Administration à un bibliothécaire', () => {
+    jeton.enregistrer('jeton-essai')
+    profil.enregistrer({ prenom: 'Moussa', role: 'BIBLIOTHECAIRE' })
+    afficher()
+    expect(screen.queryByRole('link', { name: 'Administration' })).not.toBeInTheDocument()
+  })
 })

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 
 const libellesStatut = {
@@ -18,12 +18,18 @@ function dateUtc(valeur) {
 }
 
 // Guichet du bibliothécaire : saisie du code d'un ticket, puis retrait ou retour (US06, US08).
-export default function RetraitParCode() {
+// ticketModifie : ticket changé depuis le tableau du jour ; onModification : prévient ce tableau.
+export default function RetraitParCode({ ticketModifie, onModification }) {
   const [saisie, setSaisie] = useState('')
   const [ticket, setTicket] = useState(null)
   const [erreur, setErreur] = useState('')
   const [confirmation, setConfirmation] = useState('')
   const [enCours, setEnCours] = useState(false)
+
+  useEffect(() => {
+    if (!ticketModifie) return
+    setTicket((affiche) => (affiche?.code === ticketModifie.code ? ticketModifie : affiche))
+  }, [ticketModifie])
 
   async function rechercher(e) {
     e.preventDefault()
@@ -56,6 +62,7 @@ export default function RetraitParCode() {
         method: 'PATCH',
       })
       setTicket(resultat)
+      onModification?.(resultat)
       setConfirmation(
         action === 'valider'
           ? `Le retrait du ticket ${resultat.code} a été validé.`
