@@ -15,7 +15,20 @@ function afficher(chemin = '/') {
 
 describe('mise en page', () => {
   it('affiche le menu et la version du service', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reponse(200, { version: 'abc1234' })))
+   vi.stubGlobal(
+  'fetch',
+  vi.fn((url) => {
+    if (url === '/health') {
+      return Promise.resolve(reponse(200, { version: 'abc1234' }))
+    }
+
+    if (url.startsWith('/api/livres')) {
+      return Promise.resolve(reponse(200, []))
+    }
+
+    return Promise.resolve(reponse(404, {}))
+  }),
+)
     afficher()
     expect(screen.getByRole('link', { name: 'Mes tickets' })).toBeInTheDocument()
     expect(await screen.findByText(/version abc1234/)).toBeInTheDocument()

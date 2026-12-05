@@ -31,3 +31,204 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .file-attente .position { font-size: 1.1rem; }
 .file-attente .position strong { display: inline-block; min-width: 2.4em; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--accent); color: #fff; text-align: center; }
 .file-attente.inscrit button { background: transparent; color: var(--erreur); border-color: var(--erreur); }
+
+/* Catalogue des livres */
+
+.catalogue h1 {
+  margin-bottom: 0.3rem;
+}
+
+.filtres-catalogue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.filtres-catalogue input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.nombre-livres {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.grille-livres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.carte-livre {
+  background: var(--carte);
+  border: 1px solid #d8ddd9;
+  border-radius: 0.6rem;
+  padding: 1.2rem;
+}
+
+.carte-livre h2 {
+  font-size: 1.2rem;
+  margin-top: 0;
+}
+
+.badge-disponible,
+.badge-indisponible {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-disponible {
+  background: #d9f2e5;
+  color: #17633d;
+}
+
+.badge-indisponible {
+  background: #f8dddd;
+  color: #a8321f;
+}
+
+.bouton-livre {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+}
+
+
+/* PAGE MES TICKETS */
+
+.mes-tickets {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.entete-tickets {
+  margin-bottom: 30px;
+}
+
+.entete-tickets h1 {
+  font-size: 30px;
+  color: var(--encre);
+  margin-bottom: 8px;
+}
+
+.entete-tickets p {
+  color: var(--discret);
+}
+
+.nombre-tickets {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.grille-tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.carte-ticket {
+  background: var(--carte);
+  border: 1px solid #e5e8e5;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ticket-entete h2 {
+  color: var(--encre);
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.ticket-entete p {
+  color: var(--discret);
+}
+
+.badge-statut {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fff3cd;
+  color: #856404;
+  white-space: nowrap;
+}
+
+.badge-statut.en-attente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.ticket-code {
+  background: #f3f7f4;
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ticket-code span {
+  color: var(--discret);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ticket-code strong {
+  color: var(--accent);
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.ticket-dates {
+  border-top: 1px solid #e5e8e5;
+  margin-top: 18px;
+  padding-top: 15px;
+}
+
+.ticket-dates p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.ticket-dates strong {
+  color: var(--encre);
+  font-size: 13px;
+}
+
+.ticket-dates span {
+  color: var(--discret);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .ticket-entete {
+    flex-direction: column;
+  }
+
+  .ticket-code strong {
+    font-size: 16px;
+  }
+}

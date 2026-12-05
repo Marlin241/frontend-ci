@@ -20,6 +20,7 @@ export default function App() {
           <NavLink to="/" end>Catalogue</NavLink>
           <NavLink to="/mes-tickets">Mes tickets</NavLink>
           <NavLink to="/notifications">Notifications</NavLink>
+          <NavLink to="/inscription">Inscription</NavLink>
           <NavLink to="/connexion">Connexion</NavLink>
         </nav>
       </header>

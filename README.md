@@ -141,3 +141,26 @@ Les endpoints disponibles sont décrits sur <https://biblioticket.wemmo.app/docs
 ## Pipeline
 
 GitHub Actions (`.github/workflows/ci.yml`) : `npm ci` → tests Vitest → build → image Docker → push Docker Hub (SHA court et `latest`) → déclenchement du déploiement.
+
+## Lancer le frontend en local
+
+### Prérequis
+- Node.js 22 ou version compatible.
+- Le backend doit être démarré sur http://127.0.0.1:8000.
+
+### Installer les dépendances
+```bash
+npm install
+```
+
+### Démarrer le frontend
+```bash
+npm run dev
+```
+Ouvrir ensuite http://localhost:5173.
+
+### Vérifier le projet
+```bash
+npm test
+npm run build
+```
