@@ -368,8 +368,6 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .deconnexion { background: transparent; border-color: #fff; color: #fff; padding: 0.3rem 0.75rem; }
 .deconnexion:hover { background: rgba(255, 255, 255, 0.15); }
 
-
-
 /* US06, US08 — retrait et retour par code */
 .retrait-code { max-width: 36rem; margin-bottom: 1.5rem; padding: 1rem 1.25rem; background: var(--carte); border: 1px solid #d8ddd9; border-left: 4px solid var(--accent); border-radius: 0.5rem; }
 .retrait-code h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
@@ -381,3 +379,14 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .retrait-ticket dt { color: var(--discret); }
 .retrait-ticket dd { margin: 0; }
 .retrait-statut { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; background: #edf3ef; font-weight: 600; }
+
+/* US14, US15 — administration */
+.admin-bloc { background: var(--carte); border: 1px solid #d8ddd9; border-radius: 0.5rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.admin-bloc h2 { margin-top: 0; }
+.admin-defilement { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.admin-table th, .admin-table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e3e7e4; }
+.admin-formulaire { display: grid; gap: 0.75rem; max-width: 24rem; }
+.admin-formulaire label { display: grid; gap: 0.25rem; }
+.admin-formulaire h3 { margin: 0.5rem 0 0; }
+button.secondaire { background: transparent; color: var(--accent); }
