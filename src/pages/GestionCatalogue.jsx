@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../api.js'
 import ExemplairesLivre from '../composants/ExemplairesLivre.jsx'
 import FormulaireLivre from '../composants/FormulaireLivre.jsx'
@@ -12,6 +12,13 @@ export default function GestionCatalogue() {
   const [exemplairesDe, setExemplairesDe] = useState(null)
   const [aRetirer, setARetirer] = useState(null)
   const [enCours, setEnCours] = useState(false)
+
+  const panneau = useRef(null)
+
+  // Le formulaire et les exemplaires s'ouvrent au-dessus du tableau : on les amène à l'écran.
+  useEffect(() => {
+    if (formulaire || exemplairesDe) panneau.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+  }, [formulaire, exemplairesDe])
 
   const charger = useCallback(async () => {
     try {
@@ -52,7 +59,7 @@ export default function GestionCatalogue() {
   function gererExemplaires(livre) {
     reinitialiser()
     setFormulaire(null)
-    setExemplairesDe(livre)
+    setExemplairesDe({ ...livre }) // nouvel objet : redemander le même livre fait aussi défiler
   }
 
   async function apresEnregistrement(livre) {
@@ -93,26 +100,28 @@ export default function GestionCatalogue() {
         <button type="button" onClick={ajouter}>Ajouter un livre</button>
       </div>
 
-      {erreur && <p className="etat-erreur" role="alert">{erreur}</p>}
-      {confirmation && <p className="etat" role="status">{confirmation}</p>}
+      <div ref={panneau}>
+        {erreur && <p className="etat-erreur" role="alert">{erreur}</p>}
+        {confirmation && <p className="etat" role="status">{confirmation}</p>}
 
-      {formulaire && (
-        <FormulaireLivre
-          key={formulaire.livre?.id ?? 'nouveau'}
-          livre={formulaire.livre}
-          onEnregistre={apresEnregistrement}
-          onAnnuler={() => setFormulaire(null)}
-        />
-      )}
+        {formulaire && (
+          <FormulaireLivre
+            key={formulaire.livre?.id ?? 'nouveau'}
+            livre={formulaire.livre}
+            onEnregistre={apresEnregistrement}
+            onAnnuler={() => setFormulaire(null)}
+          />
+        )}
 
-      {exemplairesDe && (
-        <ExemplairesLivre
-          key={exemplairesDe.id}
-          livre={exemplairesDe}
-          onChange={charger}
-          onFermer={() => setExemplairesDe(null)}
-        />
-      )}
+        {exemplairesDe && (
+          <ExemplairesLivre
+            key={exemplairesDe.id}
+            livre={exemplairesDe}
+            onChange={charger}
+            onFermer={() => setExemplairesDe(null)}
+          />
+        )}
+      </div>
 
       {chargement && <p className="etat">Chargement du catalogue…</p>}
       {!chargement && livres.length === 0 && <p className="discret">Aucun livre dans le catalogue.</p>}

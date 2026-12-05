@@ -175,3 +175,34 @@ describe('gestion du catalogue (US07)', () => {
     expect(screen.getByRole('row', { name: /Une si longue lettre/ })).toBeInTheDocument()
   })
 })
+describe('le panneau ouvert depuis le tableau est amené à l’écran', () => {
+  const preparer = () => {
+    const defiler = vi.fn()
+    Element.prototype.scrollIntoView = defiler
+    simuler({ 'GET /api/livres': () => reponse(200, [livre]), 'GET /api/livres/1': () => reponse(200, detail) })
+    afficher()
+    return defiler
+  }
+
+  it('à la modification d’un livre', async () => {
+    const defiler = preparer()
+    const bouton = await screen.findByRole('button', { name: 'Modifier Une si longue lettre' })
+    expect(defiler).not.toHaveBeenCalled()
+    fireEvent.click(bouton)
+    await screen.findByRole('heading', { name: 'Modifier le livre' })
+    await vi.waitFor(() => expect(defiler).toHaveBeenCalled())
+    expect(defiler.mock.contexts[0]).toContainElement(screen.getByRole('heading', { name: 'Modifier le livre' }))
+    delete Element.prototype.scrollIntoView
+  })
+
+  it('à chaque demande des exemplaires, même deux fois pour le même livre', async () => {
+    const defiler = preparer()
+    const bouton = await screen.findByRole('button', { name: 'Exemplaires de Une si longue lettre' })
+    fireEvent.click(bouton)
+    await screen.findByText('INV-001')
+    expect(defiler).toHaveBeenCalledTimes(1)
+    fireEvent.click(bouton)
+    await vi.waitFor(() => expect(defiler).toHaveBeenCalledTimes(2))
+    delete Element.prototype.scrollIntoView
+  })
+})
