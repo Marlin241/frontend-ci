@@ -15,6 +15,7 @@ export default function MesTickets() {
   const [chargement, setChargement] = useState(true)
   const [erreur, setErreur] = useState('')
   const [annulation, setAnnulation] = useState('')
+  const [erreurAnnulation, setErreurAnnulation] = useState('')
   const [horloge, setHorloge] = useState(Date.now())
 
   useEffect(() => {
@@ -76,7 +77,7 @@ export default function MesTickets() {
     if (!confirmation) return
 
     setAnnulation(ticket.code)
-    setErreur('')
+    setErreurAnnulation('')
 
     try {
       await api(
@@ -92,7 +93,7 @@ export default function MesTickets() {
         )
       )
     } catch (err) {
-      setErreur(err.message)
+      setErreurAnnulation(err.message)
     } finally {
       setAnnulation('')
     }
@@ -110,6 +111,12 @@ export default function MesTickets() {
       {erreur && (
         <p className="etat-erreur" role="alert">
           {erreur}
+        </p>
+      )}
+
+      {erreurAnnulation && (
+        <p className="etat-erreur" role="alert">
+          {erreurAnnulation}
         </p>
       )}
 
