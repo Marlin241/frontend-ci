@@ -46,7 +46,12 @@ export default function App() {
               <NavLink to="/notifications">Notifications</NavLink>
             </>
           )}
-          {role === 'BIBLIOTHECAIRE' && <NavLink to="/guichet">Guichet</NavLink>}
+          {role === 'BIBLIOTHECAIRE' && (
+            <>
+              <NavLink to="/guichet">Guichet</NavLink>
+              <NavLink to="/gestion-catalogue">Gestion du catalogue</NavLink>
+            </>
+          )}
           {role === 'ADMIN' && <NavLink to="/administration">Administration</NavLink>}
           {utilisateur ? (
             <div className="session">
