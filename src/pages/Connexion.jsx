@@ -5,6 +5,7 @@ import Inscription from './Inscription.jsx'
 
 export default function Connexion() {
   const navigate = useNavigate()
+
   const [email, setEmail] = useState('')
   const [motDePasse, setMotDePasse] = useState('')
   const [visible, setVisible] = useState(false)
@@ -13,29 +14,40 @@ export default function Connexion() {
   const [envoi, setEnvoi] = useState(false)
   const [inscriptionOuverte, setInscriptionOuverte] = useState(false)
 
-  // Échap ferme le formulaire d'inscription
   useEffect(() => {
     if (!inscriptionOuverte) return
-    const surTouche = (e) => e.key === 'Escape' && setInscriptionOuverte(false)
+
+    const surTouche = (e) => {
+      if (e.key === 'Escape') setInscriptionOuverte(false)
+    }
+
     window.addEventListener('keydown', surTouche)
     return () => window.removeEventListener('keydown', surTouche)
   }, [inscriptionOuverte])
 
   async function seConnecter(e) {
     e.preventDefault()
+    setErreur('')
     setInfo('')
+
     if (!email.trim() || !motDePasse) {
       setErreur('Saisissez votre e-mail et votre mot de passe.')
       return
     }
-    setErreur('')
+
     setEnvoi(true)
+
     try {
       const session = await api('/api/auth/login', {
         method: 'POST',
-        corps: { email: email.trim(), mot_de_passe: motDePasse },
+        corps: {
+          email: email.trim(),
+          mot_de_passe: motDePasse,
+        },
       })
+
       jeton.enregistrer(session.access_token)
+      setInfo('Connexion réussie !')
       navigate('/')
     } catch (err) {
       setErreur(err.message)
@@ -44,11 +56,11 @@ export default function Connexion() {
     }
   }
 
-
   return (
     <section className="auth">
       <div className="auth-carte">
         <h1>Connexion</h1>
+        <p>Connectez-vous avec votre e-mail et votre mot de passe.</p>
 
         <form onSubmit={seConnecter} noValidate>
           <div className="champ">
@@ -61,6 +73,7 @@ export default function Connexion() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
+
           <div className="champ">
             <input
               type={visible ? 'text' : 'password'}
@@ -70,7 +83,12 @@ export default function Connexion() {
               value={motDePasse}
               onChange={(e) => setMotDePasse(e.target.value)}
             />
-            <button type="button" className="afficher" onClick={() => setVisible((v) => !v)}>
+
+            <button
+              type="button"
+              className="afficher"
+              onClick={() => setVisible((v) => !v)}
+            >
               {visible ? 'Masquer' : 'Afficher'}
             </button>
           </div>
@@ -79,23 +97,33 @@ export default function Connexion() {
           {info && <p className="etat" role="status">{info}</p>}
 
           <button type="submit" className="bouton-plein" disabled={envoi}>
-            {envoi ? 'Connexion…' : 'Se connecter'}
+            {envoi ? 'Connexion...' : 'Se connecter'}
           </button>
         </form>
 
-        
-
         <p className="auth-bas">
           Nouveau ici ?{' '}
-          <button type="button" className="lien" onClick={() => setInscriptionOuverte(true)}>
+          <button
+            type="button"
+            className="lien"
+            onClick={() => setInscriptionOuverte(true)}
+          >
             Créez votre compte
           </button>
         </p>
       </div>
 
       {inscriptionOuverte && (
-        <div className="superposition" onClick={() => setInscriptionOuverte(false)}>
-          <div role="dialog" aria-modal="true" aria-label="Inscription" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="superposition"
+          onClick={() => setInscriptionOuverte(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Inscription"
+            onClick={(e) => e.stopPropagation()}
+          >
             <Inscription
               onFermer={() => setInscriptionOuverte(false)}
               onSucces={() => {

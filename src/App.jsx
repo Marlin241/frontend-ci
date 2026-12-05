@@ -21,6 +21,7 @@ export default function App() {
           <NavLink to="/mes-tickets">Mes tickets</NavLink>
           <NavLink to="/guichet">Guichet</NavLink>
           <NavLink to="/notifications">Notifications</NavLink>
+          <NavLink to="/inscription">Inscription</NavLink>
           <NavLink to="/connexion">Connexion</NavLink>
         </nav>
       </header>
