@@ -1,113 +1,171 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api.js'
+import { AvatarNeutre, Livres } from '../composants/Illustrations.jsx'
 
-export default function Inscription() {
+export default function Inscription({ onFermer, onSucces }) {
   const navigate = useNavigate()
 
-  const [nom, setNom] = useState('')
-  const [prenom, setPrenom] = useState('')
-  const [email, setEmail] = useState('')
-  const [numeroCarte, setNumeroCarte] = useState('')
-  const [motDePasse, setMotDePasse] = useState('')
-  const [message, setMessage] = useState('')
-  const [chargement, setChargement] = useState(false)
+  const [valeurs, setValeurs] = useState({
+    prenom: '',
+    nom: '',
+    email: '',
+    motDePasse: '',
+    numeroCarte: '',
+  })
 
-  async function inscrire(e) {
+  const [erreur, setErreur] = useState('')
+  const [envoi, setEnvoi] = useState(false)
+
+  const changer = (champ) => (e) => {
+    setValeurs((v) => ({ ...v, [champ]: e.target.value }))
+  }
+
+  function valider() {
+    if (!valeurs.prenom.trim() || !valeurs.nom.trim()) {
+      return 'Saisissez votre prénom et votre nom.'
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(valeurs.email.trim())) {
+      return 'Saisissez une adresse e-mail valide.'
+    }
+
+    if (valeurs.motDePasse.length < 8) {
+      return 'Le mot de passe doit contenir au moins 8 caractères.'
+    }
+
+    if (!valeurs.numeroCarte.trim()) {
+      return 'Saisissez votre numéro de carte étudiant.'
+    }
+
+    return ''
+  }
+
+  async function sInscrire(e) {
     e.preventDefault()
-    setMessage('')
-    setChargement(true)
+
+    const probleme = valider()
+
+    if (probleme) {
+      setErreur(probleme)
+      return
+    }
+
+    setErreur('')
+    setEnvoi(true)
 
     try {
       await api('/api/auth/register', {
         method: 'POST',
         corps: {
-          nom,
-          prenom,
-          email,
-          numero_carte: numeroCarte,
-          mot_de_passe: motDePasse,
+          prenom: valeurs.prenom.trim(),
+          nom: valeurs.nom.trim(),
+          email: valeurs.email.trim(),
+          mot_de_passe: valeurs.motDePasse,
+          numero_carte: valeurs.numeroCarte.trim(),
         },
       })
 
-      navigate('/connexion')
-    } catch (erreur) {
-      setMessage(erreur.message)
+      if (onSucces) {
+        onSucces()
+      } else {
+        navigate('/connexion')
+      }
+    } catch (err) {
+      setErreur(err.message)
     } finally {
-      setChargement(false)
+      setEnvoi(false)
     }
   }
 
   return (
-    <section>
-      <h1>Créer un compte étudiant</h1>
-      <p>Remplissez les informations pour vous inscrire.</p>
+    <div className="inscription">
+      {onFermer && (
+        <button
+          type="button"
+          className="fermer"
+          aria-label="Fermer"
+          onClick={onFermer}
+        >
+          ×
+        </button>
+      )}
 
-      <form onSubmit={inscrire}>
-        <div>
-          <label htmlFor="nom">Nom</label>
-          <input
-            id="nom"
-            value={nom}
-            onChange={(e) => setNom(e.target.value)}
-            required
-          />
+      <div className="inscription-gauche">
+        <AvatarNeutre />
+        <Livres />
+      </div>
+
+      <form onSubmit={sInscrire} noValidate>
+        <h2>Créer un compte étudiant</h2>
+
+        <div className="rangee-noms">
+          <label>
+            Prénom
+            <input
+              value={valeurs.prenom}
+              onChange={changer('prenom')}
+              autoComplete="given-name"
+            />
+          </label>
+
+          <label>
+            Nom
+            <input
+              value={valeurs.nom}
+              onChange={changer('nom')}
+              autoComplete="family-name"
+            />
+          </label>
         </div>
 
-        <div>
-          <label htmlFor="prenom">Prénom</label>
+        <label>
+          E-mail
           <input
-            id="prenom"
-            value={prenom}
-            onChange={(e) => setPrenom(e.target.value)}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email">Adresse e-mail</label>
-          <input
-            id="email"
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
+            value={valeurs.email}
+            onChange={changer('email')}
+            autoComplete="email"
           />
-        </div>
+        </label>
 
-        <div>
-          <label htmlFor="numeroCarte">Numéro de carte étudiant</label>
+        <label>
+          Mot de passe
           <input
-            id="numeroCarte"
-            value={numeroCarte}
-            onChange={(e) => setNumeroCarte(e.target.value)}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="motDePasse">Mot de passe</label>
-          <input
-            id="motDePasse"
             type="password"
-            value={motDePasse}
-            onChange={(e) => setMotDePasse(e.target.value)}
-            minLength={8}
-            required
+            value={valeurs.motDePasse}
+            onChange={changer('motDePasse')}
+            autoComplete="new-password"
           />
           <small>8 caractères minimum.</small>
+        </label>
+
+        <label>
+          Numéro de carte étudiant
+          <input
+            value={valeurs.numeroCarte}
+            onChange={changer('numeroCarte')}
+          />
+        </label>
+
+        {erreur && (
+          <p className="erreur-form" role="alert">
+            {erreur}
+          </p>
+        )}
+
+        <div className="inscription-bas">
+          {!onFermer && (
+            <Link to="/connexion">
+              Déjà inscrit ? Se connecter
+            </Link>
+          )}
+
+          <button type="submit" className="bouton-plein" disabled={envoi}>
+            {envoi ? 'Inscription en cours...' : "S'inscrire"}
+          </button>
         </div>
-
-        <button type="submit" disabled={chargement}>
-          {chargement ? 'Inscription en cours...' : "S'inscrire"}
-        </button>
       </form>
-
-      {message && <p className="etat-erreur">{message}</p>}
-
-      <p>
-        Déjà un compte ? <Link to="/connexion">Se connecter</Link>
-      </p>
-    </section>
+    </div>
   )
 }

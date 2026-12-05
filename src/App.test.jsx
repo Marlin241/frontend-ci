@@ -31,6 +31,7 @@ describe('mise en page', () => {
 )
     afficher()
     expect(screen.getByRole('link', { name: 'Mes tickets' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Guichet' })).toHaveAttribute('href', '/guichet')
     expect(await screen.findByText(/version abc1234/)).toBeInTheDocument()
   })
 

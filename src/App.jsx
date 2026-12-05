@@ -19,6 +19,7 @@ export default function App() {
         <nav aria-label="Menu principal">
           <NavLink to="/" end>Catalogue</NavLink>
           <NavLink to="/mes-tickets">Mes tickets</NavLink>
+          <NavLink to="/guichet">Guichet</NavLink>
           <NavLink to="/notifications">Notifications</NavLink>
           <NavLink to="/inscription">Inscription</NavLink>
           <NavLink to="/connexion">Connexion</NavLink>

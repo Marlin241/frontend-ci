@@ -1,76 +1,139 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, jeton } from '../api.js'
+import Inscription from './Inscription.jsx'
 
 export default function Connexion() {
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
   const [motDePasse, setMotDePasse] = useState('')
-  const [message, setMessage] = useState('')
-  const [chargement, setChargement] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [erreur, setErreur] = useState('')
+  const [info, setInfo] = useState('')
+  const [envoi, setEnvoi] = useState(false)
+  const [inscriptionOuverte, setInscriptionOuverte] = useState(false)
 
-  async function connecter(e) {
+  useEffect(() => {
+    if (!inscriptionOuverte) return
+
+    const surTouche = (e) => {
+      if (e.key === 'Escape') setInscriptionOuverte(false)
+    }
+
+    window.addEventListener('keydown', surTouche)
+    return () => window.removeEventListener('keydown', surTouche)
+  }, [inscriptionOuverte])
+
+  async function seConnecter(e) {
     e.preventDefault()
-    setMessage('')
-    setChargement(true)
+    setErreur('')
+    setInfo('')
+
+    if (!email.trim() || !motDePasse) {
+      setErreur('Saisissez votre e-mail et votre mot de passe.')
+      return
+    }
+
+    setEnvoi(true)
 
     try {
-      const resultat = await api('/api/auth/login', {
+      const session = await api('/api/auth/login', {
         method: 'POST',
         corps: {
-          email,
+          email: email.trim(),
           mot_de_passe: motDePasse,
         },
       })
 
-      jeton.enregistrer(resultat.access_token)
-
-      setMessage('Connexion réussie !')
+      jeton.enregistrer(session.access_token)
+      setInfo('Connexion réussie !')
       navigate('/')
-    } catch (erreur) {
-      setMessage(erreur.message)
+    } catch (err) {
+      setErreur(err.message)
     } finally {
-      setChargement(false)
+      setEnvoi(false)
     }
   }
 
   return (
-    <section>
-      <h1>Connexion</h1>
-      <p>Connectez-vous avec votre e-mail et votre mot de passe.</p>
+    <section className="auth">
+      <div className="auth-carte">
+        <h1>Connexion</h1>
+        <p>Connectez-vous avec votre e-mail et votre mot de passe.</p>
 
-      <form onSubmit={connecter}>
-        <div>
-          <label htmlFor="email">Adresse e-mail</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="exemple@email.com"
-            required
-          />
+        <form onSubmit={seConnecter} noValidate>
+          <div className="champ">
+            <input
+              type="email"
+              placeholder="E-mail"
+              aria-label="E-mail"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div className="champ">
+            <input
+              type={visible ? 'text' : 'password'}
+              placeholder="Mot de passe"
+              aria-label="Mot de passe"
+              autoComplete="current-password"
+              value={motDePasse}
+              onChange={(e) => setMotDePasse(e.target.value)}
+            />
+
+            <button
+              type="button"
+              className="afficher"
+              onClick={() => setVisible((v) => !v)}
+            >
+              {visible ? 'Masquer' : 'Afficher'}
+            </button>
+          </div>
+
+          {erreur && <p className="erreur-form" role="alert">{erreur}</p>}
+          {info && <p className="etat" role="status">{info}</p>}
+
+          <button type="submit" className="bouton-plein" disabled={envoi}>
+            {envoi ? 'Connexion...' : 'Se connecter'}
+          </button>
+        </form>
+
+        <p className="auth-bas">
+          Nouveau ici ?{' '}
+          <button
+            type="button"
+            className="lien"
+            onClick={() => setInscriptionOuverte(true)}
+          >
+            Créez votre compte
+          </button>
+        </p>
+      </div>
+
+      {inscriptionOuverte && (
+        <div
+          className="superposition"
+          onClick={() => setInscriptionOuverte(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Inscription"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Inscription
+              onFermer={() => setInscriptionOuverte(false)}
+              onSucces={() => {
+                setInscriptionOuverte(false)
+                setInfo('Compte créé. Vous pouvez maintenant vous connecter.')
+              }}
+            />
+          </div>
         </div>
-
-        <div>
-          <label htmlFor="motDePasse">Mot de passe</label>
-          <input
-            id="motDePasse"
-            type="password"
-            value={motDePasse}
-            onChange={(e) => setMotDePasse(e.target.value)}
-            placeholder="Votre mot de passe"
-            required
-          />
-        </div>
-
-        <button type="submit" disabled={chargement}>
-          {chargement ? 'Connexion...' : 'Se connecter'}
-        </button>
-      </form>
-
-      {message && <p className="etat">{message}</p>}
+      )}
     </section>
   )
 }
