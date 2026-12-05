@@ -368,3 +368,13 @@ button { background: var(--accent); border-color: var(--accent); color: #fff; cu
 .deconnexion { background: transparent; border-color: #fff; color: #fff; padding: 0.3rem 0.75rem; }
 .deconnexion:hover { background: rgba(255, 255, 255, 0.15); }
 
+/* US14, US15 — administration */
+.admin-bloc { background: var(--carte); border: 1px solid #d8ddd9; border-radius: 0.5rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.admin-bloc h2 { margin-top: 0; }
+.admin-defilement { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.admin-table th, .admin-table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e3e7e4; }
+.admin-formulaire { display: grid; gap: 0.75rem; max-width: 24rem; }
+.admin-formulaire label { display: grid; gap: 0.25rem; }
+.admin-formulaire h3 { margin: 0.5rem 0 0; }
+button.secondaire { background: transparent; color: var(--accent); }
