@@ -96,6 +96,7 @@ describe('menu de la personne connectée', () => {
     expect(screen.getByRole('link', { name: 'Mes tickets' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Notifications' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Guichet' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Gestion du catalogue' })).not.toBeInTheDocument()
   })
 
   it('montre à un bibliothécaire le guichet, mais pas les tickets d’étudiant', () => {
@@ -103,6 +104,7 @@ describe('menu de la personne connectée', () => {
     profil.enregistrer({ prenom: 'Moussa', role: 'BIBLIOTHECAIRE' })
     afficher()
     expect(screen.getByRole('link', { name: 'Guichet' })).toHaveAttribute('href', '/guichet')
+    expect(screen.getByRole('link', { name: 'Gestion du catalogue' })).toHaveAttribute('href', '/gestion-catalogue')
     expect(screen.queryByRole('link', { name: 'Mes tickets' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Notifications' })).not.toBeInTheDocument()
   })

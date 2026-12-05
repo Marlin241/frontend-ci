@@ -406,3 +406,22 @@ button.secondaire { background: transparent; color: var(--accent); }
 .notification-date a { color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 button.secondaire { background: transparent; color: var(--accent); }
+
+/* US07 — gestion du catalogue */
+.carte-gestion { margin-bottom: 1.5rem; padding: 1rem 1.25rem; background: var(--carte); border: 1px solid #d8ddd9; border-left: 4px solid var(--accent); border-radius: 0.5rem; }
+.carte-gestion h2 { margin: 0; font-size: 1.1rem; }
+.carte-entete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.formulaire-livre { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; }
+.formulaire-livre label { display: grid; gap: 0.3rem; font-weight: 600; }
+.formulaire-livre .large { grid-column: 1 / -1; }
+.formulaire-livre textarea { font: inherit; padding: 0.55rem 0.75rem; border: 1px solid #b9c2bd; border-radius: 0.4rem; resize: vertical; }
+.actions-formulaire { grid-column: 1 / -1; display: flex; gap: 0.75rem; }
+.actions-ligne { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.exemplaires-liste { margin: 1rem 0 0; padding: 0; list-style: none; }
+.exemplaires-liste li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #e5e9e6; }
+.exemplaires-liste li span:first-child { flex: 1; font-weight: 600; }
+.gestion-catalogue button:disabled { opacity: 0.6; cursor: wait; }
+button.danger { background: transparent; color: var(--erreur); border-color: var(--erreur); }
+@media (max-width: 40rem) {
+  .formulaire-livre { grid-template-columns: 1fr; }
+}
