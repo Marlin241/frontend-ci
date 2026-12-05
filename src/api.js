@@ -7,6 +7,21 @@ export const jeton = {
   effacer: () => localStorage.removeItem(CLE_JETON),
 }
 
+// Profil de la personne connectée (prénom, rôle…), gardé pour que le menu l'affiche après un rechargement.
+const CLE_PROFIL = 'biblioticket.profil'
+
+export const profil = {
+  lire: () => {
+    try {
+      return JSON.parse(localStorage.getItem(CLE_PROFIL))
+    } catch {
+      return null
+    }
+  },
+  enregistrer: (valeur) => localStorage.setItem(CLE_PROFIL, JSON.stringify(valeur)),
+  effacer: () => localStorage.removeItem(CLE_PROFIL),
+}
+
 // Exemple : await api('/api/livres')
 //           await api('/api/tickets', { method: 'POST', corps: { livre_id: 1 } })
 export async function api(chemin, { corps, headers, ...options } = {}) {

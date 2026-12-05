@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api, jeton } from '../api.js'
+import { api, jeton, profil } from '../api.js'
 import Inscription from './Inscription.jsx'
 
-export default function Connexion() {
+export default function Connexion({ onConnexion }) {
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('')
@@ -47,6 +47,8 @@ export default function Connexion() {
       })
 
       jeton.enregistrer(session.access_token)
+      if (session.utilisateur) profil.enregistrer(session.utilisateur)
+      onConnexion?.(session.utilisateur ?? null)
       setInfo('Connexion réussie !')
       navigate('/')
     } catch (err) {
