@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-Dans le cadre du projet BiblioTicket, nous avons développé une interface frontend permettant aux utilisateurs de consulter les livres disponibles, de rechercher des ouvrages, de consulter leurs détails et de gérer leurs réservations.
+Dans le cadre du projet BiblioTicket, nous avons développé une interface frontend permettant aux étudiants de consulter le catalogue, de réserver un livre et de suivre leurs tickets, aux bibliothécaires de gérer le guichet et le catalogue, et aux administrateurs de consulter le tableau de bord et de gérer les comptes.
 
 Ce rapport présente les résultats des tests effectués, les principales difficultés rencontrées pendant le développement ainsi que les perspectives d'amélioration du frontend.
 
@@ -14,12 +14,18 @@ Plusieurs vérifications ont été réalisées afin de contrôler le bon fonctio
 
 Les tests ont été exécutés avec Vitest.
 
-Résultat obtenu :
-- 6 fichiers de tests exécutés.
-- 16 tests réussis.
+Résultat obtenu sur le frontend :
+- 13 fichiers de tests exécutés.
+- 61 tests réussis.
 - Aucun test en échec.
 
-Les tests permettent notamment de vérifier le fonctionnement des différents composants et pages de l'application.
+Les tests vérifient les composants et les pages de l'application : catalogue, connexion, mes tickets, guichet, file d'attente, retrait par code, administration, notifications, gestion du catalogue et tableau de bord.
+
+Le backend dispose de son côté de 117 tests automatisés (`pytest`), exécutés sur PostgreSQL dans le pipeline. Ils couvrent la réservation, le quota, l'expiration des tickets, le catalogue, les tickets du jour, les statistiques, les notifications et les données de démonstration.
+
+Ces deux ensembles de tests tournent à chaque envoi de code dans les pipelines GitHub Actions : une image n'est publiée que si tous les tests réussissent.
+
+Captures : `captures/tests-vitest.png` (résultat des tests) et `captures/build.png` (compilation).
 
 ### 2.2 Vérification du build
 
@@ -37,18 +43,24 @@ Aucune erreur n'a été signalée.
 
 ### 2.4 Fonctionnalités vérifiées
 
-Les fonctionnalités suivantes ont été développées ou vérifiées :
+Les fonctionnalités suivantes ont été développées et vérifiées :
 
-- Affichage des livres dans le catalogue.
-- Recherche de livres.
-- Filtrage par catégorie et disponibilité.
+Côté étudiant :
+- Affichage des livres dans le catalogue, recherche, filtrage par catégorie et disponibilité.
 - Affichage des détails d'un livre.
 - Réservation d'un livre.
-- Affichage des tickets de réservation.
-- Génération d'un QR code pour chaque ticket.
+- Affichage des tickets de réservation avec un QR code pour chaque ticket.
 - Annulation d'une réservation en attente.
-- Affichage des statuts en français.
-- Affichage du temps restant avant expiration d'un ticket.
+- Affichage des statuts en français et du temps restant avant expiration d'un ticket.
+- Notifications, avec une pastille dans le menu.
+
+Côté bibliothécaire :
+- Guichet : file d'attente, tickets du jour et retrait par code.
+- Gestion du catalogue : ajout, modification et retrait de livres et d'exemplaires.
+
+Côté administrateur :
+- Tableau de bord : statistiques, taux de retrait et livres les plus demandés.
+- Administration des comptes.
 
 ## 3. Difficultés rencontrées et solutions
 
@@ -91,10 +103,10 @@ Plusieurs améliorations peuvent être envisagées pour les prochaines versions 
 
 ## 5. Conclusion
 
-Le développement du frontend de BiblioTicket a permis de mettre en place les principales fonctionnalités de consultation du catalogue et de gestion des réservations.
+Le développement du frontend de BiblioTicket a permis de mettre en place les principales fonctionnalités de consultation du catalogue, de réservation, de guichet, de gestion du catalogue et de statistiques.
 
-Les tests automatisés ont été exécutés avec succès : 16 tests sur 16 sont passés. La compilation de production s'est également terminée sans erreur.
+Les tests automatisés ont été exécutés avec succès : 61 tests sur 61 pour le frontend et 117 tests pour le backend. La compilation de production s'est également terminée sans erreur.
 
-Les difficultés rencontrées ont été corrigées progressivement. Le travail réalisé a ensuite été envoyé sur GitHub et la Pull Request a été fusionnée dans la branche principale.
+Les difficultés rencontrées ont été corrigées progressivement. Le travail réalisé est envoyé sur GitHub par Pull Request ; la fusion dans la branche principale déclenche le pipeline, qui exécute les tests puis publie l'image.
 
 Ce travail constitue une base fonctionnelle qui pourra être améliorée dans les prochaines versions du projet.
