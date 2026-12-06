@@ -425,3 +425,21 @@ button.danger { background: transparent; color: var(--erreur); border-color: var
 @media (max-width: 40rem) {
   .formulaire-livre { grid-template-columns: 1fr; }
 }
+
+
+/* US12 — tableau de bord */
+.indicateurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin: 0 0 1.5rem; }
+.indicateurs div { padding: 0.9rem 1rem; background: var(--carte); border: 1px solid #d8ddd9; border-top: 4px solid var(--accent); border-radius: 0.5rem; }
+.indicateurs dt { color: var(--discret); font-size: 0.85rem; }
+.indicateurs dd { margin: 0.25rem 0 0; color: var(--accent); font-size: 1.8rem; font-weight: 700; }
+.classement { margin: 0; padding: 0; list-style: none; counter-reset: rang; }
+.classement li { display: grid; grid-template-columns: 2rem minmax(0, 1.5fr) minmax(4rem, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #e5e9e6; counter-increment: rang; }
+.classement li:last-child { border-bottom: 0; }
+.classement li::before { content: counter(rang); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px; background: #edf3ef; color: var(--accent); font-weight: 700; }
+.classement-barre { height: 0.6rem; overflow: hidden; background: #edf3ef; border-radius: 999px; }
+.classement-barre span { display: block; height: 100%; background: var(--accent); }
+.tableau-de-bord button:disabled { opacity: 0.6; cursor: wait; }
+@media (max-width: 40rem) {
+  .classement li { grid-template-columns: 2rem 1fr auto; }
+  .classement-barre { display: none; }
+}

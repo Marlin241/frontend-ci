@@ -55,7 +55,12 @@ export default function App() {
               <NavLink to="/gestion-catalogue">Gestion du catalogue</NavLink>
             </>
           )}
-          {role === 'ADMIN' && <NavLink to="/administration">Administration</NavLink>}
+          {role === 'ADMIN' && (
+            <>
+              <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
+              <NavLink to="/administration">Administration</NavLink>
+            </>
+          )}
           {utilisateur ? (
             <div className="session">
               <span className="utilisateur">
